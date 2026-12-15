@@ -16,7 +16,7 @@
 | Demos held | | | |
 | Proposals sent | | | |
 | Deals closed (Won) | | | |
-| Revenue closed | | | |
+| Booked deal value | | | |
 
 ---
 
@@ -36,10 +36,10 @@
 
 ---
 
-## 4. Revenue vs Target
+## 4. Bookings vs Target
 
-- **MTD Revenue:** ₹___
-- **Monthly Target:** ₹___
+- **MTD booked deal value:** ₹___
+- **Monthly bookings target:** ₹___
 - **% Achieved:** ___%
 - **Days Remaining:** ___
 - **Daily Run Rate Required:** ₹___
