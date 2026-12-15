@@ -1,9 +1,10 @@
-// Example Deluge script with illustrative fields and configuration. Validate and adapt before use.
+// Illustrative Deluge sketch. Repeated stage transitions may overwrite the snapshot;
+// enforce a first-write or versioned proposal policy and verify access controls before deployment.
 // ─────────────────────────────────────────────────────────────────
 // Proposal Amount Lock
 // Trigger: Deal stage changes to "Proposal Sent"
 // Purpose: Copy Proposal_Amount into a read-only locked field.
-//          Creates an immutable audit record of the proposed value.
+//          Records a proposal snapshot; not an immutable audit record.
 //          Enables later comparison: proposed vs final close amount.
 // ─────────────────────────────────────────────────────────────────
 
