@@ -1,8 +1,10 @@
 # CRM Pipeline Stage Design
 
+> Reference design with example fields, stages, and rules. Calibrate settings and validate them against the receiving team's workflow.
+
 ## Pipeline Stages
 
-The Zoho CRM sales pipeline was designed with 7 stages. Each stage has defined entry criteria, exit criteria, and primary owner.
+This example uses seven CRM pipeline stages. Each stage has defined entry criteria, exit criteria, and primary owner.
 
 | Stage | Entry Criteria | Exit Criteria | Owner |
 |---|---|---|---|
@@ -30,7 +32,7 @@ Each stage activates a specific subset of fields. Only fields relevant to the cu
 
 ## Stage Probability
 
-Each stage maps to a pipeline probability used in Zoho Analytics for weighted forecasting.
+These illustrative probabilities are not measured win rates; calibrate them against actual closed cohorts before forecasting.
 
 | Stage | Probability |
 |---|---|

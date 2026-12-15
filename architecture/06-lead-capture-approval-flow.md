@@ -1,8 +1,10 @@
 # Lead Capture and Approval Flow
 
+> Reference design with example fields, stages, and rules. Calibrate settings and validate them against the receiving team's workflow.
+
 ## Lead Sources
 
-| Source | Capture Method | Volume | Quality |
+| Source | Capture Method | Illustrative volume | Illustrative quality |
 |---|---|---|---|
 | Website webform | WordPress webhook → Make.com → CRM | High | Mixed |
 | Events / exhibitions | Manual entry by rep | Medium | High |
@@ -12,18 +14,18 @@
 
 ## Approval Flow for Large Deals
 
-Deals above a defined threshold (e.g., ₹5L+) required a two-step approval before the Proposal Sent stage:
+Deals above a defined threshold (e.g., ₹5L+) could require approval before the Proposal Sent stage:
 
 1. **Rep submits** deal with Proposal Amount and supporting notes.
 2. **Manager reviews** in Zoho CRM approval queue.
 3. **If approved**: deal stage advances, Locked Proposal Amount is set.
 4. **If rejected**: rep is notified with comments, deal stays at Demo Scheduled.
 
-This prevented large proposals going out without commercial sign-off.
+This is intended to require commercial sign-off before sending a proposal; verify enforcement.
 
 ## ICP Qualification Criteria
 
-A lead was considered qualified if it met at least 3 of 5 criteria:
+An example qualification rule is at least three of five criteria:
 
 1. Region is a target geography
 2. Segment matches an active vertical

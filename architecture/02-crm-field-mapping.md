@@ -1,8 +1,10 @@
 # CRM Field Architecture and Mapping
 
+> Reference design with example fields, stages, and rules. Calibrate settings and validate them against the receiving team's workflow.
+
 ## Custom Field Categories
 
-Standard Zoho CRM fields were extended with custom fields organized into four groups:
+This example extends standard Zoho CRM fields with four groups of custom fields:
 
 ### A. Lead / Contact Intelligence Fields
 | Field Name | Type | Purpose |
@@ -40,6 +42,6 @@ Standard Zoho CRM fields were extended with custom fields organized into four gr
 | Books Invoice ID | Text | Written back by Books trigger automation. |
 
 ## Field Visibility Rules
-- **Locked Proposal Amount** is read-only for all users including admins via field permissions.
+- **Locked Proposal Amount** is intended to be read-only for ordinary users. Verify administrator, API, and automation permissions separately.
 - **Stage Change Log** is system-written only - no direct user edit access.
 - **Inventory/Procurement fields** are hidden from Sales reps in the Sales pipeline view but visible in the downstream Procurement pipeline.

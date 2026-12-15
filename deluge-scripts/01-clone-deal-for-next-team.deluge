@@ -1,3 +1,5 @@
+// Illustrative Deluge sketch, not deployment-ready. Requires duplicate prevention by Source_Deal_ID,
+// API failure handling, permission checks and a receiving-owner mapping before use.
 // ─────────────────────────────────────────────────────────────────
 // Clone Deal for Procurement/Inventory Pipeline
 // Trigger: Deal stage changes to "Closed Won"
@@ -13,7 +15,7 @@ originalDeal = zoho.crm.getRecordById("Deals", originalDealId);
 deliveryReq = originalDeal.get("Delivery_Requirements");
 inventoryReq = originalDeal.get("Inventory_Requirement");
 
-if(deliveryReq == null || deliveryReq == "")
+if(deliveryReq == null || deliveryReq == "" || inventoryReq == null || inventoryReq == "")
 {
     // Block clone — mandatory field missing
     info "Clone blocked: Delivery Requirements not filled by Sales rep.";
@@ -52,5 +54,5 @@ timestamp = zoho.currenttime.toString("dd-MMM-yyyy HH:mm");
 logEntry = "\n[" + timestamp + "] Handoff clone created. Downstream Deal ID: " + response.get("id").toString();
 updateMap = Map();
 updateMap.put("Stage_Change_Log", originalDeal.get("Stage_Change_Log") + logEntry);
-updateMap.put("Handoff_Status", "Completed");
+updateMap.put("Handoff_Status", "Pending");
 zoho.crm.updateRecord("Deals", originalDealId, updateMap);

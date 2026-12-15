@@ -4,13 +4,15 @@
 
 | Metric | Definition | Formula | Frequency |
 |---|---|---|---|
-| Revenue Closed | Total deal value for Closed Won deals | SUM(final_close_amount) WHERE stage='Closed Won' | Weekly, Monthly |
+| Booked deal value | Total deal value for Closed Won deals in the reporting period; not recognized revenue | SUM(final_close_amount) for eligible Closed Won deals in the period | Weekly, Monthly |
 | Pipeline Value | Total value of active deals | SUM(deal_amount) WHERE stage NOT IN (closed) | Weekly |
 | Weighted Forecast | Pipeline value adjusted by stage probability | SUM(deal_amount * probability / 100) | Weekly |
 | Avg Deal Value | Mean value of Closed Won deals | AVG(final_close_amount) WHERE stage='Closed Won' | Monthly |
 | Avg Discount % | Mean discount from proposal to close | AVG((locked_proposal - close_amount) / locked_proposal * 100) | Monthly |
 
 ## Conversion Metrics
+
+Calculate ratios on a defined lead cohort within a specified observation window. Report completed demos per eligible lead separately from the qualified-to-demo rate.
 
 | Metric | Definition | Formula |
 |---|---|---|
@@ -25,15 +27,9 @@
 | Metric | Definition | Formula |
 |---|---|---|
 | Sales Cycle (days) | Days from lead creation to close date | AVG(DATEDIFF(close_date, lead_created_date)) WHERE stage='Closed Won' |
-| Time to First Contact | Hours from lead creation to first logged activity | AVG(DATEDIFF(first_contact_timestamp, created_at)) |
+| Time to First Contact | Hours from source submission to first logged human contact | Average elapsed seconds between those events divided by 3,600; report missing timestamps separately |
 | Stage Velocity | Days spent in each pipeline stage | AVG(DATEDIFF(exit_timestamp, entry_timestamp)) per stage |
 
-## What "Good" Looks Like - Early-Stage EdTech B2B
+## Setting Targets
 
-| Metric | Watch | Target | Strong |
-|---|---|---|---|
-| Lead to Close Rate | < 5% | 8-12% | > 15% |
-| Win Rate | < 25% | 30-40% | > 45% |
-| Sales Cycle | > 45 days | 20-30 days | < 20 days |
-| Avg Discount % | > 20% | < 10% | < 5% |
-| Demo Conversion | < 50% | 60-70% | > 75% |
+Measure the baseline for the team's actual funnel and segment. Use the same event definitions, time windows, and eligible population to agree on targets.
